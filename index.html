@@ -15,6 +15,8 @@ p{color:#aeb8d4;line-height:1.8;margin:0}
 .bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#38bdf8,#a78bfa);border-radius:99px;animation:slide 1.8s ease-in-out infinite alternate}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(185%)}}
 small{display:block;margin-top:22px;color:#7d88a8}
+.views{margin-top:20px;color:#aeb8d4;font-size:15px}
+.views b{color:#8fd3ff;font-size:20px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -24,7 +26,26 @@ small{display:block;margin-top:22px;color:#7d88a8}
 <p>このサイトは現在準備中です。<br>もうしばらくお待ちください。</p>
 <div class="bar"><i></i></div>
 <div class="domain">expressvpn.devs.dev</div>
+<div class="views" id="views" hidden>これまでに <b id="view-count">-</b> 人が見た</div>
 <small>Under construction</small>
 </main>
+<script>
+(async () => {
+  const base = "https://abacus.jasoncameron.dev";
+  const ns = "expressvpn-devs-dev-ayasonn";
+  const key = "visits";
+  let counted = false;
+  try { counted = localStorage.getItem("expressvpn-counted") === "1"; } catch (e) {}
+  try {
+    const res = await fetch(`${base}/${counted ? "get" : "hit"}/${ns}/${key}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.value !== "number") return;
+    if (!counted) { try { localStorage.setItem("expressvpn-counted", "1"); } catch (e) {} }
+    document.getElementById("view-count").textContent = data.value.toLocaleString("ja-JP");
+    document.getElementById("views").hidden = false;
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
